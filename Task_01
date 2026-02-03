@@ -1,0 +1,79 @@
+class MinHeap{
+    private Integer[] heap;
+    private int size;
+
+    public MinHeap(int s){
+        heap = new Integer[s];
+        size = 0;
+    }
+
+    public void insert(int x){
+        if(heap.length == size){
+            System.out.println("Heap Full");
+            return ;
+        }
+        heap[size] = x;
+        swim(size);
+        size++;
+    }
+
+    public int extractMin(){
+        int x = heap[0];
+        heap[0]=heap[size-1];
+        size--;
+        sink(0);
+        return x;
+    }
+
+    private void swim(int i){
+        while(i > 0 && heap[i] < heap[ (i-1)/2 ]){
+            swap(i, (i-1)/2);
+            i = (i-1)/2;
+        }
+    }
+
+    // private void swap(int a, int b){
+    //     int tmp = heap[a];
+    //     heap[a] = heap[b];
+    //     heap[b] = tmp;
+    // }
+
+    private void sink(int i){
+        int low = i;
+        int left = 2*i + 1 , right = 2*i+2;
+        if( left < size && heap [low] > heap[left]){
+            low = left;
+        }
+
+        if( right < size && heap[low] > heap[right] ){
+            low = right;
+        }
+
+        if(low != i){
+            swap(i,low);
+            sink(low);
+        }
+    }
+
+    public void heapsort(){
+        int s = size;
+        for(int i = size - 1; i> 0; i--){
+            swap(0, i);
+            size--;
+            sink(0);
+        }
+
+        for(int i = 0; i<s/2; i++){
+            swap(i,s-1-i);
+        }
+
+        size=s;
+    }
+
+    public void printArr(){
+        for(int i=0;i<size; i++){
+            System.out.print(heap[i] + " ");
+        }
+        System.out.println();
+    }   
+}

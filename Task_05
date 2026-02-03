@@ -1,0 +1,22 @@
+public class PriorityQueue{
+    public static String[] QueueTask(String[] taskName,int[] priority){
+        int n = taskName.length;
+        MaxHeap heap=new MaxHeap(n);
+        for(int i=0;i<n;i++){
+            heap.insert(new Task(taskName[i],priority[i]));
+        }
+        String[] result=new String[n];
+        int index=0;
+        while(!heap.isEmpty()){
+            result[index++]=heap.extractMax().name;
+        }
+        return result;
+    }
+     public static void main(String[] args) {
+        String[] taskNames = {"Email", "Meeting", "Code Review", "Lunch", "Debug"};
+        int[] priorities = {2, 5, 3, 1, 4};
+        String[] orderedTasks = processTasks(taskNames, priorities);
+      System.out.println("Tasks processed in priority order:");
+        System.out.println(Arrays.toString(orderedTasks));
+    }
+}

@@ -1,0 +1,34 @@
+class TaskScheduler {
+
+    // Function to distribute tasks using MinHeap
+    public static int[] distributeTasks(int[] tasks, int m) {
+        MinHeap heap = new MinHeap(m);
+        for (int i = 0; i < m; i++) {
+            heap.insert(0);
+        }
+        for (int task : tasks) {
+            int minLoad = heap.extractMin();   
+            heap.insert(minLoad + task);       
+        }
+        int[] result = new int[m];
+        for (int i = 0; i < m; i++) {
+            result[i] = heap.extractMin();
+        }
+        return result;
+    }
+
+
+    public static void main(String[] args) {
+        int[] tasks = {2, 4, 7, 1, 6};
+        int m = 4;
+        int[] output = distributeTasks(tasks, m);
+        System.out.print("Final Machine Loads: [");
+        for (int i = 0; i < output.length; i++) {
+            System.out.print(output[i]);
+            if (i != output.length - 1) {
+                System.out.print(", ");
+            }
+        }
+        System.out.println("]");
+    }
+}

@@ -1,0 +1,123 @@
+public class StackAndQueueAssgnTaskTester {
+
+    // You have to write this method
+    // YOU MUST SUBMIT THIS METHOD
+    // Hint: You need to traverse each characters of the String
+    public static void evalMathExpression(String expression) {
+       public boolean paranthesisChecker(expression){
+        Stack st= new Stack();
+        for(int i=0;i<expression.length();i++){
+            if(expression.charAt(i)=='('){
+                st.push('(');
+            }
+            else if(expression.charAt(i)==')'){
+                if(st.pop()==null){
+                    return false;
+                }
+
+            }
+             if(expression.charAt(i)=='{'){
+                st.push('{');
+            }
+            else if(expression.charAt(i)=='}'){
+                if(st.pop()==null){
+                    return false;
+                }
+
+            }
+             if(expression.charAt(i)=='['){
+                st.push('[');
+            }
+            else if(expression.charAt(i)==']'){
+                if(st.pop()==null){
+                    return false;
+                }
+
+            }
+             while (st.pop() != null) {};
+        }
+        if(paranthesisChecker==true){
+           
+            String ops="+-/*";
+            for(int i=0;i<expression.length();i++){
+                char sym=expression.charAt(i);
+                if(ops.indexOf(sym)!=-1){
+                    int t1=(int) st.pop();
+                    int t2=(int) st.pop();
+                    int val=0;
+                    if(sym=='+'){
+                        val=t2+t1;
+                    }
+                     else if(sym=='-'){
+                        val=t2-t1;
+                    }
+                     else if(sym=='/'){
+                        val=t2/t1;
+                    }
+                     else if(sym=='*'){
+                        val=t2*t1;
+                    }
+                    st.push(val);
+                }
+            }
+           
+
+
+        }
+        else{
+           System.out.println("Invalid Expression"); ;
+        }
+       }
+
+    }
+
+    // DO NOT CHANGE ANYTHING IN THE DRIVER CODE
+    public static void main(String[] args) {
+
+        System.out.println("================ Test 01 ================");
+
+        System.out.println("This should print:");
+        System.out.println("Postfix: 3 5 2 8 - * +\nResult: -27");
+        System.out.println("-----------------------------------------");
+        System.out.println("Your Output:");
+        evalMathExpression("3 + 5 * (2 - 8)");
+        System.out.println("=========================================");
+
+        System.out.println("================ Test 02 ================");
+
+        System.out.println("This should print:");
+        System.out.println("Invalid Expression");
+        System.out.println("-----------------------------------------");
+        System.out.println("Your Output:");
+        evalMathExpression("(2 + 3)) * ((4 - 1)");
+        System.out.println("=========================================");
+
+        System.out.println("================ Test 03 ================");
+
+        System.out.println("This should print:");
+        System.out.println("Postfix: 7 6 5 2 ^ * 3 + + 4 2 / -\nResult: 158");
+        System.out.println("-----------------------------------------");
+        System.out.println("Your Output:");
+        evalMathExpression("7 + (6 * 5^2 + 3) - (4 / 2)");
+        System.out.println("=========================================");
+
+        System.out.println("================ Test 04 ================");
+
+        System.out.println("This should print:");
+        System.out.println("Postfix: 10 2 + 6 * 3 /\nResult: 24");
+        System.out.println("-----------------------------------------");
+        System.out.println("Your Output:");
+        evalMathExpression("(10 + 2) * 6 / 3");
+        System.out.println("=========================================");
+
+        System.out.println("================ Test 05 ================");
+
+        System.out.println("This should print:");
+        System.out.println("Invalid Expression");
+        System.out.println("-----------------------------------------");
+        System.out.println("Your Output:");
+        evalMathExpression("[2 + 3) * (4 - (5 * 6))]");
+        System.out.println("=========================================");
+
+    }
+}
